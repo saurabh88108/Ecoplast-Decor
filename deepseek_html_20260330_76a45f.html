@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EcoPlast Decor | Handcrafted from Plastic Bottles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fef9ef;
+            color: #2d3e2b;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #2c5e2e;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1615529182904-14819c35db37?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: #ffb347;
+            color: #2d3e2b;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ff9f1c;
+            transform: scale(1.05);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #2c5e2e;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            margin: 1rem 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .product-card p {
+            padding: 0 1rem;
+            color: #555;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin: 1rem 0;
+        }
+
+        .buy-btn {
+            background-color: #2c5e2e;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: #1e3f20;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #e6f4e6;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            background-color: #2c5e2e;
+            color: white;
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #2d3e2b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                margin-top: 1rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌿 <span>EcoPlast Decor</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Beautiful Decor, Made from Waste</h1>
+    <p>Handcrafted vases, planters, and home accents from upcycled plastic bottles. Sustainable, stylish, and made in India.</p>
+    <a href="#products" class="btn">Shop Now</a>
+</section>
+
+<div class="container" id="products">
+    <h2 class="section-title">Our Best Sellers</h2>
+    <div class="products-grid">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80" alt="Decorative Vase">
+            <h3>Hand-Painted Vase</h3>
+            <p>Made from recycled PET bottles, hand-painted with eco-friendly colors. Perfect for fresh flowers or as a standalone piece.</p>
+            <div class="price">₹299</div>
+            <button class="buy-btn" onclick="orderNow('Hand-Painted Vase', 299)">Buy Now</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80" alt="Hanging Planter">
+            <h3>Macrame Hanging Planter</h3>
+            <p>Plastic bottle base wrapped in natural jute rope. Ideal for indoor plants. Includes drainage holes.</p>
+            <div class="price">₹399</div>
+            <button class="buy-btn" onclick="orderNow('Macrame Hanging Planter', 399)">Buy Now</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1610737243365-7c6c9c2c6b8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80" alt="Floor Pouf">
+            <h3>Eco-Friendly Floor Pouf</h3>
+            <p>Sturdy pouf filled with 40 recycled bottles. Stylish seating for your living room.</p>
+            <div class="price">₹2,499</div>
+            <button class="buy-btn" onclick="orderNow('Eco-Friendly Floor Pouf', 2499)">Buy Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="container about" id="about">
+    <h2 class="section-title">Our Story</h2>
+    <p>We started with a simple idea: turn plastic waste into something beautiful. Every day, millions of plastic bottles end up in landfills. We collect, clean, and transform them into handcrafted home decor that adds charm to your space while helping the planet.</p>
+    <p>All our products are made by local artisans in India. When you buy from us, you support sustainable livelihoods and reduce plastic pollution.</p>
+</div>
+
+<div class="container" id="contact">
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-form">
+        <form action="https://formspree.io/f/your-form-id" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="phone" placeholder="Phone Number (optional)">
+            <textarea rows="4" name="message" placeholder="Tell us what you're looking for..."></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p style="text-align:center; margin-top:1rem;">📞 WhatsApp: +91 98765 43210</p>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 EcoPlast Decor. Made with ♻️ in India.</p>
+</footer>
+
+<script>
+    function orderNow(product, price) {
+        let message = `Hi, I'm interested in buying ${product} (₹${price}). Please share payment details.`;
+        let url = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+</script>
+</body>
+</html>
